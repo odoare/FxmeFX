@@ -20,3 +20,8 @@ Thumbs.db
 
 *.code-workspace
 
+
+# The old FxmeTools submodule folder: FxmeTools is a sibling clone or a pin
+# now (cmake/FxmeDeps.cmake). Ignored so a leftover copy is never committed
+# back as a submodule entry, which breaks FetchContent for every consumer.
+/lib/
