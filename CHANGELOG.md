@@ -1,4 +1,66 @@
-### New
+# Changelog
+
+All notable changes to FxmeFX. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/). The version is one for the whole
+series.
+
+To release: rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, start a new empty
+`[Unreleased]` above it, update the links at the bottom, commit, then tag
+`vX.Y.Z`. The version comes from the tag alone (`cmake/FxmeVersion.cmake`).
+The release workflow publishes that section as the release notes, and stops
+before building if the tag has no section here (`.github/changelog-notes.sh`).
+
+## [Unreleased]
+
+### Changed
+
+- The version comes from the git tag only (`cmake/FxmeVersion.cmake`):
+  `Source/Common/Version.h` holds no number any more, and the top bars show
+  the exact build: `0.6.1` on a release, `0.6.1-3-gabc1234` three commits
+  after it. The release workflow checks that what it built matches the tag.
+- The release notes are this file (they were `release-notes/v<x.y.z>.md`).
+
+## [0.6.1] - 2026-11-17
+
+### Added
+
+- FxmeCab: an IR of your own on each side. A Load... button beside each IR
+chooser takes a WAV, AIFF or FLAC file, which then plays in that slot (the
+chooser's last entry, "External file", shows its name; picking the entry with
+nothing loaded opens the file chooser). The file's audio is stored in the
+session and in presets, so no file is needed afterwards, and it is normalised
+to the same loudness as the built-in cabinets. The left and right sides each
+have their own. Sessions and presets made before are unchanged.
+
+- FxmeStereoDelay: a Ping-pong switch. The repeats cross from one side to the
+other (the left delay feeds the right, the right feeds the left), so the
+echoes bounce. Each side's Fdbk sets what it sends across; Cross is then what
+stays on the same side. Moving the switch crossfades in 30 ms, with no click.
+Off by default, so existing sessions and presets sound as before.
+`fxmestereodelay~` gains an inlet (14), after the existing ones.
+
+### Changed
+
+- FxmeTube: the window opens a little larger (500 x 350 instead of 400 x 300),
+more in width than in height, so the knobs have a size closer to the other
+effects' without a tall tube picture and Output fader. Resizing is unchanged.
+
+- FxmeLimiter and FxmeTransient: a lower window (220 pixels under the top
+bar instead of 300), with a shorter gain-reduction meter; the window can
+also be made lower than before.
+
+- README: the Mid / Side mode of FxmeEqualizer's bands is described (what St,
+M and S do, how the button and the graph show them), and FxmeCab's own IRs.
+
+### For developers
+
+- `todo.md` moved to `doc/todo.md` and shortened to what is still open; what
+was done is in these release notes.
+
+## [0.6.0] - 2026-11-12
+
+### Added
 
 - FxmeGate: a noise gate and downward expander. Threshold with hysteresis, Range, Attack, Hold and Release, Gate or Expander mode (with a ratio), a high-pass and a low-pass on the detector with a Listen switch, optional look-ahead (0 to 5 ms, reported to the host as latency) and stereo-linked detection. The meter shows the detector's level against the threshold, which can be dragged, and the gain; a LED shows the state (open, hold, closed). Also as a Pd external, `fxmegate~`.
 
@@ -75,7 +137,7 @@ as in FxmeGate, to shape what triggers the compression, from the input or
 from the side-chain. Off by default. Existing sessions and presets sound as
 before; `fxmecompressor~` gains two inlets, after the existing ones.
 
-### Improved
+### Changed
 
 - A new look across the collection: each effect has its own accent colour,
 following its family (dynamics, modulation, tone, equalisation, delay,
@@ -103,3 +165,52 @@ sent as telemetry.
 
 - Accent colours are centralised in Source/Common/Theme.h, and shared
 control set-ups (faders, gain faders) in Source/Common/Controls.h.
+
+## [0.5.1] - 2026-10-30
+
+### Added
+
+- CLAP format support
+
+- Juce 9 migration
+
+## [0.5.0] - 2026-10-14
+
+### Added
+
+- FxmeReverb: an algorithmic stereo reverb built on WDL's Freeverb engine.
+It has pre-delay, size, damping and width controls for the tail, low and
+high cut on the reverb only, mix and output. Switching it off fades the
+tail out and clears it. It comes with three factory presets (Small Room,
+Wide Hall, Dark Space) and a Pure Data external (fxmereverb~).
+
+- Built to survive bad input, contrary to the WDL's implementation.
+NaN or infinite samples and signals louder
+than +24 dB are kept out of the tail, and a tail that still goes bad is
+cleared instead of ringing on.
+
+### Changed
+
+- Knob value read-outs no longer end in "…" when the value is long.
+
+### For developers
+
+- Every effect's GUI component now has a compact mode for embedding in a
+wide, short slot of a host plugin: no title, flat knobs, and all switches and
+menus on one line above a single row of knobs. In compact mode the Equalizer
+shows its response graph next to one band's controls at a time. Camshaft
+uses this mode.
+
+- FxmeTools is no longer a git submodule. JUCE (8.0.12) and FxmeTools are
+pinned in cmake/Dependencies.cmake. CMake uses sibling clones
+(../JUCE, ../FxmeTools) when they are present, and otherwise downloads
+the pinned commits. Release builds configure with -DFXME_USE_SIBLINGS=OFF.
+See the README's Prerequisites section.
+
+Earlier releases: <https://github.com/odoare/FxmeFX/releases>.
+
+[Unreleased]: https://github.com/odoare/FxmeFX/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/odoare/FxmeFX/compare/v0.6.0...v0.6.1
+[0.6.0]: https://github.com/odoare/FxmeFX/compare/v0.5.1...v0.6.0
+[0.5.1]: https://github.com/odoare/FxmeFX/compare/v0.5.0...v0.5.1
+[0.5.0]: https://github.com/odoare/FxmeFX/releases/tag/v0.5.0

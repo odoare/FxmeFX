@@ -1,7 +1,7 @@
 # FxmeFX: open items
 
 Cleaned 2026-11-16. What was done (Gate, De-esser, Crusher, Tape, NeuralAmp,
-the side-chain inputs, the look and the rest) is in `release-notes/`; the
+the side-chain inputs, the look and the rest) is in `CHANGELOG.md`; the
 neural engine's plan and its measurements are in FxmeTools'
 `doc/neural-plan.md`.
 
@@ -12,7 +12,7 @@ neural engine's plan and its measurements are in FxmeTools'
 - Add it to its family in `Source/Common/Theme.h` (one enum entry, one accent line).
 - Reusable DSP goes in FxmeTools `core/` (JUCE-free, tested), recorded in `doc/api-changes.md`.
 - From the start: `fxme::sanitiseBlock` on the input, `sanitiseSample` on every recursive path, `setLogarithmic()` on frequency knobs, On switch with a fade, latency reported if any.
-- Factory presets, a screenshot in `doc/`, a README entry, release notes.
+- Factory presets, a screenshot in `doc/`, a README entry, a `CHANGELOG.md` entry under `[Unreleased]`.
 - Pd external (see `doc/pdconversion.md`).
 - CI: add it to the `_All` and packaging loops of the four workflows.
 
@@ -20,7 +20,7 @@ neural engine's plan and its measurements are in FxmeTools'
 
 **StairwellToHeaven** (`~/src/StairwellToHeaven`), kept out of FxmeFX, which
 stays a standard collection. Its `doc/architecture.md` holds the status and
-its `doc/todo.md` what remains. Not in FxmeFX's release notes.
+its `doc/todo.md` what remains. Not in FxmeFX's changelog.
 
 ## FxmeNeuralAmp, after v1
 

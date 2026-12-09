@@ -24,3 +24,11 @@ if(NOT TARGET FxmeCommonBinaryData)
     set_target_properties(FxmeCommonBinaryData PROPERTIES
         INTERPROCEDURAL_OPTIMIZATION OFF)
 endif()
+
+# The generated FxmeFXVersion.h (cmake/FxmeVersion.cmake) reaches every plugin
+# through this target, which they all link. A project that reuses these sources
+# without FxmeVersion.cmake has none, and Version.h falls back.
+if(DEFINED FXMEFX_VERSION_DISPLAY)
+    target_include_directories(FxmeCommonBinaryData PUBLIC
+        ${CMAKE_BINARY_DIR}/generated)
+endif()

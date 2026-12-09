@@ -14,7 +14,7 @@ if(NOT COMMAND juce_add_plugin)
         set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Target architectures")
     endif()
 
-    project(FxmeCompressor VERSION ${FXMEFX_VERSION})
+    project(FxmeCompressor VERSION ${FXMEFX_VERSION_NUMBER})
 
     set(CMAKE_CXX_STANDARD 17)
     set(CMAKE_CXX_STANDARD_REQUIRED ON)

@@ -621,8 +621,8 @@ FxmeFX/
 │   ├── DeEsser/                # de-esser (wideband or split band)
 │   ├── Tape/                   # tape saturation (Jiles-Atherton hysteresis)
 │   └── VuMeter/                # re-export shims for fxme::VuMeter / fxme::VuMeterComponent
-├── cmake/                      # version, dependency pins (Dependencies.cmake), helpers
-├── release-notes/              # v<x.y.z>.md: text of each GitHub release (required by release.yml)
+├── cmake/                      # version from the git tag (FxmeVersion.cmake), dependency pins (Dependencies.cmake), helpers
+├── CHANGELOG.md                # what changed; the tag's section is the text of its GitHub release
 └── .github/workflows/          # CI: per-OS builds + tag-driven release
 ```
 
@@ -663,6 +663,19 @@ pointed anywhere with `-DFETCHCONTENT_SOURCE_DIR_FXMETOOLS=<path>` (or
 
 To move FxmeFX to a newer FxmeTools, push the FxmeTools commit and update its
 SHA in `cmake/Dependencies.cmake`.
+
+## Versions and releases
+
+The version is the latest `vX.Y.Z` git tag, nowhere else
+(`cmake/FxmeVersion.cmake`). The hosts see `X.Y.Z`; the top bars show the exact
+build, `0.6.1` on a release and `0.6.1-3-gabc1234` three commits after it
+(`0.0.0-dev` without git or tags; `-DFXMEFX_VERSION=X.Y.Z` forces one).
+
+To release: in `CHANGELOG.md`, rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`,
+open a new empty `[Unreleased]` above it, update the links at the bottom and
+commit; then tag that commit `vX.Y.Z` and push the tag. The release workflow
+stops at once if the tag has no section in `CHANGELOG.md`, checks that each
+build's version is the tag's, and publishes the section as the release text.
 
 ### Linux system dependencies
 

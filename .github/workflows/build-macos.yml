@@ -15,6 +15,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: FxmeFX
+          fetch-depth: 0   # the version is the latest tag's (cmake/FxmeVersion.cmake)
 
       - name: Configure CMake
         # The architecture and deployment settings are passed here as well as
