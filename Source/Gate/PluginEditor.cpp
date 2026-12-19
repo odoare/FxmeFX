@@ -15,12 +15,13 @@ namespace
 }
 
 FxmeGateAudioProcessorEditor::FxmeGateAudioProcessorEditor (FxmeGateAudioProcessor& p)
-    : AudioProcessorEditor (&p),
+    : fxme::ScalableEditor (p, fxmefx::appProperties()),
       audioProcessor (p),
       topBar (JucePlugin_Name, gateTint),
       gateComponent (p.getGate(), p.getApvts(), FxmeGateAudioProcessor::parameterPrefix, false, false, true)
 {
     topBar.setPresetBank (p.getPresets());
+    topBar.setSettings (fxmefx::appProperties());
     addAndMakeVisible (topBar);
     addAndMakeVisible (gateComponent);
     setResizable (true, true);

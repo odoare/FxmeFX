@@ -13,8 +13,20 @@ before building if the tag has no section here (`.github/changelog-notes.sh`).
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-19
+
+### Added
+
+- **GUI size.** A gear in the top bar opens the settings: the size of the
+  window and everything in it, 50 to 200 % in steps of 10. Saved per plugin,
+  for every instance; open windows follow at once.
+
 ### Changed
 
+- The Makefile installs in `~/.vst3` (was `~/.vst3/Fx-Mechanics`) and the
+  CLAP plugins in `~/.clap`, builds with two jobs (was four), configures again
+  a build folder set up for another build type (`make CONFIG=Debug`; was
+  `CMAKE_BUILD_TYPE=`), and has a `make uninstall`.
 - The version comes from the git tag only (`cmake/FxmeVersion.cmake`):
   `Source/Common/Version.h` holds no number any more, and the top bars show
   the exact build: `0.6.1` on a release, `0.6.1-3-gabc1234` three commits
@@ -209,7 +221,8 @@ See the README's Prerequisites section.
 
 Earlier releases: <https://github.com/odoare/FxmeFX/releases>.
 
-[Unreleased]: https://github.com/odoare/FxmeFX/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/odoare/FxmeFX/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/odoare/FxmeFX/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/odoare/FxmeFX/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/odoare/FxmeFX/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/odoare/FxmeFX/compare/v0.5.0...v0.5.1

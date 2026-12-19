@@ -1,51 +1,100 @@
-# Convenience wrapper around the CMake build.
+# FxmeFX: build and install on Linux, around the CMake build.
 #
-#   make            — configure (if needed) and build every plugin in Release
-#   make install    — copy every built .vst3 bundle to $(VST3_INSTALL_DIR)
-#   make clean      — wipe the build tree
+#   make              build the plugins (Release), in ./build
+#   make install      build, then copy them in: VST3 to ~/.vst3, CLAP to
+#                     ~/.clap, the standalone app (if any) to ~/bin
+#   make uninstall    remove what make install copied
+#   make clean        delete the build folder
 #
-# Override the build directory, build type or install location from the
-# command line, e.g.
+#   make TARGETS="FxmeReverb_VST3 FxmeReverb_CLAP"   one plugin only
 #
-#   make CMAKE_BUILD_TYPE=Debug
-#   make install VST3_INSTALL_DIR=/usr/local/lib/vst3
+# The sibling clones (../JUCE, ../FxmeTools...) are used when present, as with
+# a plain cmake configure. Only the plugins are built, not the tests.
 
-BUILD_DIR        ?= build
-CMAKE_BUILD_TYPE ?= Release
-VST3_INSTALL_DIR ?= $(HOME)/.vst3/Fx-Mechanics
-JOBS             ?= 4
+TARGETS := FxmeCompressor_VST3 FxmeCompressor_CLAP \
+           FxmeEqualizer_VST3 FxmeEqualizer_CLAP \
+           FxmeTube_VST3 FxmeTube_CLAP \
+           FxmeTransient_VST3 FxmeTransient_CLAP \
+           FxmeStereoDelay_VST3 FxmeStereoDelay_CLAP \
+           FxmeConvolReverb_VST3 FxmeConvolReverb_CLAP \
+           FxmeCab_VST3 FxmeCab_CLAP \
+           FxmeOct_VST3 FxmeOct_CLAP \
+           FxmeLimiter_VST3 FxmeLimiter_CLAP \
+           FxmeFreeze_VST3 FxmeFreeze_CLAP \
+           FxmeChorus_VST3 FxmeChorus_CLAP \
+           FxmeFlanger_VST3 FxmeFlanger_CLAP \
+           FxmePhaser_VST3 FxmePhaser_CLAP \
+           FxmeReverb_VST3 FxmeReverb_CLAP \
+           FxmeGate_VST3 FxmeGate_CLAP \
+           FxmeCrusher_VST3 FxmeCrusher_CLAP \
+           FxmeDeEsser_VST3 FxmeDeEsser_CLAP \
+           FxmeTape_VST3 FxmeTape_CLAP \
+           FxmeNeuralAmp_VST3 FxmeNeuralAmp_CLAP
 
-VST3_GLOB := $(BUILD_DIR)/Source/*/Fxme*_artefacts/$(CMAKE_BUILD_TYPE)/VST3/*.vst3
+# ---- Build settings (override on the command line) -------------------------
+#
+#   make CONFIG=Debug BUILD=build-debug     a debug build, in its own folder
+#   make JOBS=4                             more parallel jobs (Release links
+#                                           with LTO: keep this low)
 
-.PHONY: all configure build install clean
+SHELL   := /bin/bash
+CONFIG  ?= Release
+BUILD   ?= build
+JOBS    ?= 2
+VST3DIR ?= $(HOME)/.vst3
+CLAPDIR ?= $(HOME)/.clap
+BINDIR  ?= $(HOME)/bin
+
+.PHONY: all build configure install uninstall clean
 
 all: build
 
-# CMakeCache.txt is the configuration's marker — only re-run cmake when it's
-# missing so repeated `make` invocations stay fast.
-$(BUILD_DIR)/CMakeCache.txt:
-	cmake -S . -B $(BUILD_DIR) -DCMAKE_BUILD_TYPE=$(CMAKE_BUILD_TYPE)
-
-configure: $(BUILD_DIR)/CMakeCache.txt
-
-build: configure
-	cmake --build $(BUILD_DIR) --config $(CMAKE_BUILD_TYPE) --parallel $(JOBS)
-
-install: build
-	@mkdir -p "$(VST3_INSTALL_DIR)"
-	@found=0; \
-	for vst in $(VST3_GLOB); do \
-	    [ -e "$$vst" ] || continue; \
-	    found=1; \
-	    name=$$(basename "$$vst"); \
-	    echo "  install  $$name  →  $(VST3_INSTALL_DIR)/$$name"; \
-	    rm -rf "$(VST3_INSTALL_DIR)/$$name"; \
-	    cp -R "$$vst" "$(VST3_INSTALL_DIR)/"; \
-	done; \
-	if [ $$found -eq 0 ]; then \
-	    echo "No .vst3 bundles found under $(BUILD_DIR). Run 'make' first."; \
-	    exit 1; \
+# Configures when there is no build folder yet, and again when the folder was
+# configured for another build type (a single-config generator builds the
+# type it was configured with, whatever is asked at build time).
+configure:
+	@if ! grep -qx 'CMAKE_BUILD_TYPE:STRING=$(CONFIG)' "$(BUILD)/CMakeCache.txt" 2>/dev/null; then \
+	    echo "cmake -S . -B $(BUILD) -DCMAKE_BUILD_TYPE=$(CONFIG)"; \
+	    cmake -S . -B "$(BUILD)" -DCMAKE_BUILD_TYPE=$(CONFIG); \
 	fi
 
+build: configure
+	cmake --build "$(BUILD)" -j$(JOBS) --target $(TARGETS)
+
+# Every artefact of $(TARGETS), one "<format> <path>" line each. A target is
+# <CMakeTarget>_<Format>, its artefacts in <CMakeTarget>_artefacts/$(CONFIG)/<Format>.
+ARTEFACTS = for t in $(TARGETS); do \
+	    p=$${t%_*}; f=$${t\#\#*_}; \
+	    dir=$$(find "$(BUILD)" -maxdepth 4 -type d -name "$${p}_artefacts" | head -1)/$(CONFIG)/$$f; \
+	    case $$f in \
+	        VST3) for a in "$$dir"/*.vst3; do [ -e "$$a" ] && echo "VST3 $$a"; done ;; \
+	        CLAP) for a in "$$dir"/*.clap; do [ -e "$$a" ] && echo "CLAP $$a"; done ;; \
+	        Standalone) find "$$dir" -maxdepth 1 -type f -perm -u+x 2>/dev/null | sed 's/^/Standalone /' ;; \
+	    esac; \
+	done; true
+
+# Where an artefact of format $$f goes.
+DEST = case $$f in VST3) d="$(VST3DIR)" ;; CLAP) d="$(CLAPDIR)" ;; *) d="$(BINDIR)" ;; esac
+
+install: build
+	@found=0; \
+	while read -r f a; do \
+	    [ -n "$$a" ] || continue; found=1; \
+	    $(DEST); n=$$(basename "$$a"); \
+	    mkdir -p "$$d"; \
+	    echo "  install  $$n  ->  $$d/"; \
+	    if [ -n "$$n" ]; then rm -rf "$$d/$$n"; fi; \
+	    cp -R "$$a" "$$d/"; \
+	done <<< "$$($(ARTEFACTS))"; \
+	[ $$found -eq 1 ] || { echo "Nothing to install under $(BUILD) ($(CONFIG))."; exit 1; }; \
+	echo "Restart the DAW (or rescan): it caches the plugins it has loaded."
+
+uninstall:
+	@while read -r f a; do \
+	    [ -n "$$a" ] || continue; \
+	    $(DEST); n=$$(basename "$$a"); \
+	    if [ -n "$$n" ] && [ -e "$$d/$$n" ]; then echo "  remove   $$d/$$n"; rm -rf "$$d/$$n"; fi; \
+	done <<< "$$($(ARTEFACTS))"
+
 clean:
-	rm -rf $(BUILD_DIR)
+	rm -rf "$(BUILD)"

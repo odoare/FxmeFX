@@ -12,8 +12,9 @@
 #include "PluginProcessor.h"
 #include "ConvolReverbComponent.h"
 #include "../Common/TopBar.h"
+#include "../Common/AppSettings.h"
 
-class FxmeConvolReverbAudioProcessorEditor  : public juce::AudioProcessorEditor
+class FxmeConvolReverbAudioProcessorEditor  : public fxme::ScalableEditor   // the GUI size, behind the top bar's gear
 {
 public:
     static constexpr int kPreferredWidth  = 530;   // the menus' column at a fixed 150 px

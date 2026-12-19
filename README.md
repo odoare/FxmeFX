@@ -688,6 +688,11 @@ sudo apt install -y \
 
 ## Building
 
+On Linux, `make` builds every plugin (Release, in `build/`) and `make install`
+copies them in: VST3 to `~/.vst3`, CLAP to `~/.clap`. `make uninstall`
+removes them. The rest of this section is the plain CMake build that the
+Makefile wraps.
+
 ### All plugins from the repository root
 
 ```bash

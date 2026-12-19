@@ -12,8 +12,9 @@
 #include "PluginProcessor.h"
 #include "OctComponent.h"
 #include "../Common/TopBar.h"
+#include "../Common/AppSettings.h"
 
-class FxmeOctAudioProcessorEditor  : public juce::AudioProcessorEditor
+class FxmeOctAudioProcessorEditor  : public fxme::ScalableEditor   // the GUI size, behind the top bar's gear
 {
 public:
     static constexpr int kPreferredWidth  = 520;

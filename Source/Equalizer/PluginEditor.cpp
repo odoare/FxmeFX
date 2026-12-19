@@ -11,12 +11,13 @@
 #include "PluginEditor.h"
 
 FxmeEqualizerAudioProcessorEditor::FxmeEqualizerAudioProcessorEditor (FxmeEqualizerAudioProcessor& p)
-    : AudioProcessorEditor (&p),
+    : fxme::ScalableEditor (p, fxmefx::appProperties()),
       audioProcessor (p),
       topBar (JucePlugin_Name, fxmefx::theme::equalizer),
       equalizerComponent (p.getEqualizer(), p.getApvts(), FxmeEqualizerAudioProcessor::parameterPrefix, false)
 {
     topBar.setPresetBank (p.getPresets());
+    topBar.setSettings (fxmefx::appProperties());
     addAndMakeVisible (topBar);
     addAndMakeVisible (equalizerComponent);
     setResizable (true, true);

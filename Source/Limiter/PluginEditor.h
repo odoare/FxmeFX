@@ -12,8 +12,9 @@
 #include "PluginProcessor.h"
 #include "LimiterComponent.h"
 #include "../Common/TopBar.h"
+#include "../Common/AppSettings.h"
 
-class FxmeLimiterAudioProcessorEditor  : public juce::AudioProcessorEditor
+class FxmeLimiterAudioProcessorEditor  : public fxme::ScalableEditor   // the GUI size, behind the top bar's gear
 {
 public:
     static constexpr int kPreferredWidth  = 600;

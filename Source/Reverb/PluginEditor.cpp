@@ -15,12 +15,13 @@ namespace
 }
 
 FxmeReverbAudioProcessorEditor::FxmeReverbAudioProcessorEditor (FxmeReverbAudioProcessor& p)
-    : AudioProcessorEditor (&p),
+    : fxme::ScalableEditor (p, fxmefx::appProperties()),
       audioProcessor (p),
       topBar (JucePlugin_Name, reverbTint),
       reverbComponent (p.getReverb(), p.getApvts(), FxmeReverbAudioProcessor::parameterPrefix, false)
 {
     topBar.setPresetBank (p.getPresets());
+    topBar.setSettings (fxmefx::appProperties());
     addAndMakeVisible (topBar);
     addAndMakeVisible (reverbComponent);
     setResizable (true, true);

@@ -11,12 +11,13 @@
 #include "PluginEditor.h"
 
 FxmeTubeAudioProcessorEditor::FxmeTubeAudioProcessorEditor (FxmeTubeAudioProcessor& p)
-    : AudioProcessorEditor (&p),
+    : fxme::ScalableEditor (p, fxmefx::appProperties()),
       audioProcessor (p),
       topBar (JucePlugin_Name, fxmefx::theme::tube),
       tubeComponent (p.getTube(), p.getApvts(), FxmeTubeAudioProcessor::parameterPrefix, false)
 {
     topBar.setPresetBank (p.getPresets());
+    topBar.setSettings (fxmefx::appProperties());
     addAndMakeVisible (topBar);
     addAndMakeVisible (tubeComponent);
     setResizable (true, true);

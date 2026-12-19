@@ -16,12 +16,13 @@ namespace
 }
 
 FxmePhaserAudioProcessorEditor::FxmePhaserAudioProcessorEditor (FxmePhaserAudioProcessor& p)
-    : AudioProcessorEditor (&p),
+    : fxme::ScalableEditor (p, fxmefx::appProperties()),
       audioProcessor (p),
       topBar (JucePlugin_Name, phaserTint),
       phaserComponent (p.getPhaser(), p.getApvts(), FxmePhaserAudioProcessor::parameterPrefix, false)
 {
     topBar.setPresetBank (p.getPresets());
+    topBar.setSettings (fxmefx::appProperties());
     addAndMakeVisible (topBar);
     addAndMakeVisible (phaserComponent);
     setResizable (true, true);

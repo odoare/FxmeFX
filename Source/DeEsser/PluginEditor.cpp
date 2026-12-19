@@ -15,12 +15,13 @@ namespace
 }
 
 FxmeDeEsserAudioProcessorEditor::FxmeDeEsserAudioProcessorEditor (FxmeDeEsserAudioProcessor& p)
-    : AudioProcessorEditor (&p),
+    : fxme::ScalableEditor (p, fxmefx::appProperties()),
       audioProcessor (p),
       topBar (JucePlugin_Name, deEsserTint),
       deEsserComponent (p.getDeEsser(), p.getApvts(), FxmeDeEsserAudioProcessor::parameterPrefix, false)
 {
     topBar.setPresetBank (p.getPresets());
+    topBar.setSettings (fxmefx::appProperties());
     addAndMakeVisible (topBar);
     addAndMakeVisible (deEsserComponent);
     setResizable (true, true);

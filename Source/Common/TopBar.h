@@ -64,10 +64,25 @@ public:
         resized();
     }
 
+    /** Shows the settings gear at the right end, opening the GUI size
+        (fxme::GuiScalePanel) kept in `settings`, the plugin's machine-wide
+        file (Common/AppSettings.h). The editor must be a
+        fxme::ScalableEditor for the size to apply. */
+    void setSettings (juce::ApplicationProperties& settings)
+    {
+        gear = std::make_unique<fxme::GuiScaleGearButton> (settings);
+        gear->setAccent (accent);
+        addAndMakeVisible (*gear);
+        resized();
+    }
+
     void resized() override
     {
+        const auto parts = layout();
         if (presetBar != nullptr)
-            presetBar->setBounds (layout().preset);
+            presetBar->setBounds (parts.preset);
+        if (gear != nullptr)
+            gear->setBounds (parts.gear);
     }
 
     void paint (juce::Graphics& g) override
@@ -147,6 +162,7 @@ private:
     static constexpr const char* companyUrl  = "https://fx-mechanics.com";
     static constexpr int presetBarWidth    = 210;
     static constexpr int minPresetBarWidth = 150;   // it shrinks this far before the version goes
+    static constexpr int gearSize          = 24;
 
     static juce::String versionPrefix()  { return "v" FXMEFX_VERSION_STRING " - "; }
 
@@ -162,7 +178,7 @@ private:
 
     static juce::Font versionFont() { return juce::Font (juce::FontOptions (12.0f)); }
 
-    struct Layout { juce::Rectangle<int> logo, name, version, preset; };
+    struct Layout { juce::Rectangle<int> logo, name, version, preset, gear; };
 
     /** Left to right: logo, name, "v<version> - FX-Mechanics"; the preset bar
         at the right end. In a narrow window the bar gives up width (down to
@@ -186,6 +202,13 @@ private:
         const int versionW = textWidth (font, versionPrefix()) + textWidth (font, companyName);
         constexpr int gap = 12;
 
+        if (gear != nullptr)
+        {
+            parts.gear = area.removeFromRight (gearSize)
+                             .withSizeKeepingCentre (gearSize, juce::jmin (gearSize, area.getHeight()));
+            area.removeFromRight (6);
+        }
+
         int barW = 0;
         if (presetBar != nullptr)
         {
@@ -207,6 +230,7 @@ private:
     juce::Colour accent;
     juce::Image logo;
     std::unique_ptr<fxme::PresetBarComponent> presetBar;
+    std::unique_ptr<fxme::GuiScaleGearButton> gear;
     juce::Rectangle<int> companyHit;   // as last painted
     bool companyHot = false;
 

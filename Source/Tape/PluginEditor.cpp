@@ -15,12 +15,13 @@ namespace
 }
 
 FxmeTapeAudioProcessorEditor::FxmeTapeAudioProcessorEditor (FxmeTapeAudioProcessor& p)
-    : AudioProcessorEditor (&p),
+    : fxme::ScalableEditor (p, fxmefx::appProperties()),
       audioProcessor (p),
       topBar (JucePlugin_Name, tapeTint),
       tapeComponent (p.getTape(), p.getApvts(), FxmeTapeAudioProcessor::parameterPrefix, false)
 {
     topBar.setPresetBank (p.getPresets());
+    topBar.setSettings (fxmefx::appProperties());
     addAndMakeVisible (topBar);
     addAndMakeVisible (tapeComponent);
     setResizable (true, true);

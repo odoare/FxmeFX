@@ -11,12 +11,13 @@
 #include "PluginEditor.h"
 
 FxmeFreezeAudioProcessorEditor::FxmeFreezeAudioProcessorEditor (FxmeFreezeAudioProcessor& p)
-    : AudioProcessorEditor (&p),
+    : fxme::ScalableEditor (p, fxmefx::appProperties()),
       audioProcessor (p),
       topBar (JucePlugin_Name, fxmefx::theme::freeze),
       freezeComponent (p.getFreeze(), p.getApvts(), FxmeFreezeAudioProcessor::parameterPrefix, false)
 {
     topBar.setPresetBank (p.getPresets());
+    topBar.setSettings (fxmefx::appProperties());
     addAndMakeVisible (topBar);
     addAndMakeVisible (freezeComponent);
     setResizable (true, true);

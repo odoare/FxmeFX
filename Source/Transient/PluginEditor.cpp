@@ -11,12 +11,13 @@
 #include "PluginEditor.h"
 
 FxmeTransientAudioProcessorEditor::FxmeTransientAudioProcessorEditor (FxmeTransientAudioProcessor& p)
-    : AudioProcessorEditor (&p),
+    : fxme::ScalableEditor (p, fxmefx::appProperties()),
       audioProcessor (p),
       topBar (JucePlugin_Name, fxmefx::theme::transient),
       transientComponent (p.getTransient(), p.getApvts(), FxmeTransientAudioProcessor::parameterPrefix, false)
 {
     topBar.setPresetBank (p.getPresets());
+    topBar.setSettings (fxmefx::appProperties());
     addAndMakeVisible (topBar);
     addAndMakeVisible (transientComponent);
     setResizable (true, true);

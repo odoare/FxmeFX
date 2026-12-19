@@ -15,12 +15,13 @@ namespace
 }
 
 FxmeCrusherAudioProcessorEditor::FxmeCrusherAudioProcessorEditor (FxmeCrusherAudioProcessor& p)
-    : AudioProcessorEditor (&p),
+    : fxme::ScalableEditor (p, fxmefx::appProperties()),
       audioProcessor (p),
       topBar (JucePlugin_Name, crusherTint),
       crusherComponent (p.getCrusher(), p.getApvts(), FxmeCrusherAudioProcessor::parameterPrefix, false)
 {
     topBar.setPresetBank (p.getPresets());
+    topBar.setSettings (fxmefx::appProperties());
     addAndMakeVisible (topBar);
     addAndMakeVisible (crusherComponent);
     setResizable (true, true);

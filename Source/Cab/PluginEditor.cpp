@@ -11,12 +11,13 @@
 #include "PluginEditor.h"
 
 FxmeCabAudioProcessorEditor::FxmeCabAudioProcessorEditor (FxmeCabAudioProcessor& p)
-    : AudioProcessorEditor (&p),
+    : fxme::ScalableEditor (p, fxmefx::appProperties()),
       audioProcessor (p),
       topBar (JucePlugin_Name, fxmefx::theme::cab),
       cabComponent (p.getCab(), p.getApvts(), FxmeCabAudioProcessor::parameterPrefix, false)
 {
     topBar.setPresetBank (p.getPresets());
+    topBar.setSettings (fxmefx::appProperties());
     cabComponent.onExternalLoaded = [&p] { p.externalIRChanged(); };
     addAndMakeVisible (topBar);
     addAndMakeVisible (cabComponent);

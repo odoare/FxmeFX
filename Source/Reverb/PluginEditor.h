@@ -12,8 +12,9 @@
 #include "PluginProcessor.h"
 #include "ReverbComponent.h"
 #include "../Common/TopBar.h"
+#include "../Common/AppSettings.h"
 
-class FxmeReverbAudioProcessorEditor  : public juce::AudioProcessorEditor
+class FxmeReverbAudioProcessorEditor  : public fxme::ScalableEditor   // the GUI size, behind the top bar's gear
 {
 public:
     static constexpr int kPreferredWidth  = 560;

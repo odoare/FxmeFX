@@ -12,8 +12,9 @@
 #include "PluginProcessor.h"
 #include "GateComponent.h"
 #include "../Common/TopBar.h"
+#include "../Common/AppSettings.h"
 
-class FxmeGateAudioProcessorEditor  : public juce::AudioProcessorEditor
+class FxmeGateAudioProcessorEditor  : public fxme::ScalableEditor   // the GUI size, behind the top bar's gear
 {
 public:
     static constexpr int kPreferredWidth  = 720;

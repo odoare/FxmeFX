@@ -12,8 +12,9 @@
 #include "PluginProcessor.h"
 #include "CabComponent.h"
 #include "../Common/TopBar.h"
+#include "../Common/AppSettings.h"
 
-class FxmeCabAudioProcessorEditor  : public juce::AudioProcessorEditor
+class FxmeCabAudioProcessorEditor  : public fxme::ScalableEditor   // the GUI size, behind the top bar's gear
 {
 public:
     static constexpr int kPreferredWidth  = 600;

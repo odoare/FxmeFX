@@ -12,8 +12,9 @@
 #include "PluginProcessor.h"
 #include "NeuralAmpComponent.h"
 #include "../Common/TopBar.h"
+#include "../Common/AppSettings.h"
 
-class FxmeNeuralAmpAudioProcessorEditor  : public juce::AudioProcessorEditor
+class FxmeNeuralAmpAudioProcessorEditor  : public fxme::ScalableEditor   // the GUI size, behind the top bar's gear
 {
 public:
     static constexpr int kPreferredWidth  = 580;

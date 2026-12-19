@@ -12,8 +12,9 @@
 #include "PluginProcessor.h"
 #include "DeEsserComponent.h"
 #include "../Common/TopBar.h"
+#include "../Common/AppSettings.h"
 
-class FxmeDeEsserAudioProcessorEditor  : public juce::AudioProcessorEditor
+class FxmeDeEsserAudioProcessorEditor  : public fxme::ScalableEditor   // the GUI size, behind the top bar's gear
 {
 public:
     static constexpr int kPreferredWidth  = 760;

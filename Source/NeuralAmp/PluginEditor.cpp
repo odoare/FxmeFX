@@ -15,7 +15,7 @@ namespace
 }
 
 FxmeNeuralAmpAudioProcessorEditor::FxmeNeuralAmpAudioProcessorEditor (FxmeNeuralAmpAudioProcessor& p)
-    : AudioProcessorEditor (&p),
+    : fxme::ScalableEditor (p, fxmefx::appProperties()),
       audioProcessor (p),
       topBar (JucePlugin_Name, ampTint),
       ampComponent (p.getNeuralAmp(), p.getApvts(), FxmeNeuralAmpAudioProcessor::parameterPrefix, false)
@@ -25,6 +25,7 @@ FxmeNeuralAmpAudioProcessorEditor::FxmeNeuralAmpAudioProcessorEditor (FxmeNeural
     ampComponent.onClear = [&p] { p.clearModel(); };
 
     topBar.setPresetBank (p.getPresets());
+    topBar.setSettings (fxmefx::appProperties());
     addAndMakeVisible (topBar);
     addAndMakeVisible (ampComponent);
     setResizable (true, true);
