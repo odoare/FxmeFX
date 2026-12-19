@@ -25,7 +25,7 @@ fxme_dependency(ClapJuceExtensions https://github.com/free-audio/clap-juce-exten
 # fxme-no-audio-alloc: no allocation on the audio thread). Brings NAM Core,
 # RTNeural and math_approx along as submodules.
 fxme_dependency(NeuralAudio https://github.com/odoare/NeuralAudio
-    2aeff04543bb678546c5128b3e4aa0dc54278e57)
+    5236d9dbddcfbba647f22e69fd540dcb5ffd5616)
 
 if(NOT COMMAND juce_add_plugin)
     add_subdirectory(${JUCE_DIR} JUCE)

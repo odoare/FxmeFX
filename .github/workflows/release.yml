@@ -116,7 +116,13 @@ jobs:
           $pdVersion = "0.56-2"
           $pdZip = "pd-$pdVersion.msw.zip"
           $url = "https://msp.ucsd.edu/Software/$pdZip"
-          Invoke-WebRequest -Uri $url -OutFile $pdZip
+          # msp.ucsd.edu's certificate chains to emSign Root CA - G1, which the
+          # Windows runners do not trust (2026-12): skip the certificate check
+          # and check the zip against its SHA-256 instead.
+          $pdSha256 = "3b85c673d3e2ae706f7066773a42b188bf7f98b50d7af113f728017242ad07b0"
+          Invoke-WebRequest -Uri $url -OutFile $pdZip -SkipCertificateCheck
+          $hash = (Get-FileHash -Algorithm SHA256 $pdZip).Hash
+          if ($hash -ne $pdSha256) { throw "${pdZip}: SHA-256 $hash, expected $pdSha256" }
           Expand-Archive -Path $pdZip -DestinationPath pd-msw
           $pdLib = (Get-ChildItem -Path pd-msw -Recurse -Filter pd.lib | Select-Object -First 1).FullName
           if (-not $pdLib) { throw "pd.lib not found inside $pdZip" }
